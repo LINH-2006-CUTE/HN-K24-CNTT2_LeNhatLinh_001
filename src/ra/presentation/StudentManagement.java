@@ -1,56 +1,40 @@
 package ra.presentation;
 
+import ra.business.StudentBusiness;
+
 import java.util.Scanner;
 
 public class StudentManagement {
     public static void main(String[] args) {
-
-        System.out.println("===QUAN LY SINH VIEN===");
-        System.out.print("""
-                1. Hien thi danh sach toan bo sinh vien
-                2. Them sinh vien moi
-                3. Cap nhat sinh vien theo ma sinh vien
-                4. Xoa sinh vien theo max sinh vien
-                5. Tim kiem sinh vien theo ten
-                6. Loc  danh sach sinh vien gioi
-                7. Sap xep danh sach sinh vien giam dan theo diem
-                8. Thoat
-                """);
-        System.out.println("Nhap lua chon cua ban:");
         Scanner sc = new Scanner(System.in);
-        int choice = Integer.parseInt(sc.nextLine());
+        StudentBusiness business = StudentBusiness.getInstance();
+        int choice;
+
         do {
+            System.out.println("\n=== QUAN LY SINH VIEN ===");
+            System.out.println("1. Hien thi danh sach");
+            System.out.println("2. Them sinh vien");
+            System.out.println("3. Cap nhat sinh vien");
+            System.out.println("4. Xoa sinh vien");
+            System.out.println("5. Tim kiem theo ten");
+            System.out.println("6. Loc sinh vien gioi");
+            System.out.println("7. Sap xep giam dan");
+            System.out.println("8. Thoat");
+            System.out.print("Chon: ");
+
+            choice = Integer.parseInt(sc.nextLine());
+
             switch (choice) {
-                case 1: {
-
-
-                }
-                case 2: {
-
-                }
-                case 3: {
-
-                }
-                case 4: {
-
-                }
-                case 5:{
-
-                }
-                case 6:{
-
-                }
-                case 7:{
-
-                }
-                case 8:{
-                    System.out.println("Thoat chuong trinh");
-                }
-                default:
-                    System.out.println("Nhap lai");
+                case 1 -> business.displayStudentList();
+                case 2 -> business.addStudent(sc);
+                case 3 -> business.updateStudent(sc);
+                case 4 -> business.deleteStudent(sc);
+                case 5 -> business.searchByName(sc);
+                case 6 -> business.filterGoodStudents();
+                case 7 -> business.sortStudentDescending();
+                case 8 -> System.out.println("Tam biet!");
+                default -> System.out.println("Lua chon khong hop le!");
             }
-
         } while (choice != 8);
-
     }
 }

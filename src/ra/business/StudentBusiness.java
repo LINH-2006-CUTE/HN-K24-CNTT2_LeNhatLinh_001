@@ -1,94 +1,79 @@
 package ra.business;
 
 import ra.entity.Student;
+import java.util.*;
+import java.util.stream.Collectors;
 
-import java.util.ArrayList;
-import java.util.List;
+public class StudentBusiness {
+    private static StudentBusiness instance;
+    private List<Student> students = new ArrayList<>();
 
-public class StudentBusiness extends Student {
-    // studentbusiness ton tai 1 instance (desgin pattern)
-    List<Student> students = new ArrayList<>();
+    private StudentBusiness() {}
 
-    @Override
-    public String getStudentId() {
-        return super.getStudentId();
-    }
-
-    @Override
-    public String getStudentName() {
-        return super.getStudentName();
-    }
-
-    @Override
-    public int getAge() {
-        return super.getAge();
-    }
-
-    @Override
-    public void setAge(int age) {
-        super.setAge(age);
-    }
-
-    @Override
-    public double getGpa() {
-        return super.getGpa();
-    }
-
-    // su dung Java 8
-    // hien thi dnah sach sinh vien theo bang
-    void displayStudentList() {
-        System.out.println("Hien thi danh sach sinh vien theo dang bang:");
-
-    }
-    // them sinh vien
-
-    public void addStudent() {
-        for (int i = 0; i < students.size(); i++) {
-            System.out.println("Them moi sinh viens");
-            System.out.println("Nhap id sinh vien");
-
-            if (students.contains(getStudentId() == null)) {
-                System.out.println("Nhap lai max sinh vien");
-            }
+    public static StudentBusiness getInstance() {
+        if (instance == null) {
+            instance = new StudentBusiness();
         }
+        return instance;
     }
 
-    // cho nhap thong tin muon cap nhat
-    public void updateStudent(String idStudent) {
-        System.out.println("Ban muon cap nhat theo ma sinh vien?");
-
-    }
-
-    // xoa sinh vien theo m sinh vien
-    public void deleteStudent() {
-        System.out.println("xoa sinh vien theo ma sinh vien");
-        List<Student> deleteStudent = new ArrayList<>();
-        if (students.equals(null)) {
-            System.out.println("ma sinh vie khong ton tai trong he thong");
+    // Hiển thị danh sách
+    public void displayStudentList() {
+        if (students.isEmpty()) {
+            System.out.println("Danh sach trong!");
+            return;
         }
+        students.forEach(Student::displayData);
     }
 
-    // tim kiem theo ten
-    public void searchByName() {
-        System.out.println("Tim kiem theo ten sinh vien");
-        if (students == null) {
-            System.out.println("Khong tim thay snh vien nao");
-        } else if (students.equals(students)) {
-            System.out.println("Ten trung");
-        } else {
-            System.out.println("ten sinh vien can tim la:" + getStudentName());
-        }
-
+    // Thêm sinh viên
+    public void addStudent(Scanner sc) {
+        Student newStudent = new Student();
+        newStudent.inputData(sc);
+        students.add(newStudent);
+        System.out.println("Them thanh cong!");
     }
 
-    // loc danh sach sinh vien gioi
-    public void goodStudent() {
-        System.out.println("lo sinh vien gioi theo gpa >= 8.0");
-        List<Student> studentList = new ArrayList<>();
+    // Cập nhật theo ID
+    public void updateStudent(Scanner sc) {
+        System.out.print("Nhap ID can sua: ");
+        String id = sc.nextLine();
+        students.stream()
+                .filter(s -> s.getStudentId().equals(id))
+                .findFirst()
+                .ifPresentOrElse(s -> {
+                    s.inputData(sc);
+                    System.out.println("Cap nhat thanh cong!");
+                }, () -> System.out.println("Khong tim thay ID!"));
     }
 
-    // sap xep sinh vien theo diem giam dan
-    public void sortStudent() {
+    // Xóa sinh viên
+    public void deleteStudent(Scanner sc) {
+        System.out.print("Nhap ID can xoa: ");
+        String id = sc.nextLine();
+        boolean removed = students.removeIf(s -> s.getStudentId().equals(id));
+        System.out.println(removed ? "Xoa thanh cong!" : "Khong tim thay ID!");
+    }
+
+    //  Tìm kiếm theo tên
+    public void searchByName(Scanner sc) {
+        System.out.print("Nhap ten can tim: ");
+        String name = sc.nextLine();
+        List<Student> result = students.stream()
+                .filter(s -> s.getStudentName().toLowerCase().contains(name.toLowerCase()))
+                .collect(Collectors.toList());
+        result.forEach(Student::displayData);
+    }
+
+    // Lọc sinh viên giỏi
+    public void filterGoodStudents() {
+        students.stream()
+                .filter(s -> s.getGpa() >= 8.0)
+                .forEach(Student::displayData);
+    }
+
+    // Sắp xếp giảm dần theo điểm
+    public void sortStudentDescending() {
 
     }
 }
